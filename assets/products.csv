@@ -47,8 +47,8 @@ id,name,price,in_stock
 39,naruto_6,3600,4
 54,naruto_7,3600,3
 18,onepiece_1,3600,3
-37,onepiece_2,3600,1
-46,onepiece_4,3600,2
+37,onepiece_2,3600,0
+46,onepiece_4,3600,0
 45,opm_1,3600,4
 19,sailormoon_1,3600,4
 43,tokyoghoul_1,3600,2
