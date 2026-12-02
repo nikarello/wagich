@@ -6,7 +6,7 @@ id,name,price,in_stock
 26,bebop_1,3600,0
 27,bebop_2,3600,1
 52,bebop_3,3600,0
-1,berserk_1,3600,1
+1,berserk_1,3600,0
 2,berserk_2,3600,3
 3,berserk_3,3600,0
 4,berserk_4,3600,0
