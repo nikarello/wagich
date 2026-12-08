@@ -25,14 +25,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch and publish the latest five posts
+      - name: Fetch and publish the latest six posts
         shell: bash
         run: |
           set -euo pipefail
           branch=refs/heads/reviews-feed
           snapshot="$RUNNER_TEMP/wagich-reviews.json"
           python3 tools/reviews-feed/index.py > "$snapshot"
-          jq -e '(.posts | length) == 5 and ([.posts[].id] | unique | length) == 5' "$snapshot" >/dev/null
+          jq -e '(.posts | length) == 6 and ([.posts[].id] | unique | length) == 6' "$snapshot" >/dev/null
 
           remote=$(git ls-remote --heads origin "$branch")
           parent=()

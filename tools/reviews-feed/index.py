@@ -16,7 +16,7 @@ CHANNELS = tuple(
     f"https://{host}/s/wagichreview"
     for host in ("t.me", "telegram.me", "telegram.dog")
 )
-LIMIT = 5
+LIMIT = 6
 MAX_HTML_BYTES = 2_000_000
 TIMEOUT = 8
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input",
@@ -32,6 +32,7 @@ class ReviewParser(HTMLParser):
         self.post = None
         self.depth = 0
         self.text_depth = None
+        self.author_depth = None
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
@@ -40,13 +41,15 @@ class ReviewParser(HTMLParser):
         if self.post is None:
             if not post or "tgme_widget_message" not in classes:
                 return
-            self.post = {"id": int(post[1]), "date": "", "text": "", "photos": []}
+            self.post = {"id": int(post[1]), "date": "", "author": "", "text": "", "photos": []}
             self.depth = 0
 
         if tag not in VOID_TAGS:
             self.depth += 1
         if "tgme_widget_message_text" in classes:
             self.text_depth = self.depth
+        if "tgme_widget_message_forwarded_from_name" in classes:
+            self.author_depth = self.depth
         if self.text_depth is not None and tag == "br":
             self.handle_data("\n")
         if self.text_depth is not None and tag == "img" and attrs.get("alt"):
@@ -67,17 +70,24 @@ class ReviewParser(HTMLParser):
                     self.post["photos"].append(match[1])
 
     def handle_data(self, data):
-        if self.post is not None and self.text_depth is not None:
+        if self.post is None:
+            return
+        if self.text_depth is not None:
             self.post["text"] += data
+        if self.author_depth is not None:
+            self.post["author"] += data
 
     def handle_endtag(self, tag):
         if self.post is None or tag in VOID_TAGS:
             return
         if self.depth == self.text_depth:
             self.text_depth = None
+        if self.depth == self.author_depth:
+            self.author_depth = None
         self.depth -= 1
         if self.depth == 0:
             self.post["text"] = self.post["text"].strip()
+            self.post["author"] = self.post["author"].strip()
             self.posts[self.post["id"]] = self.post
             self.post = None
 
