@@ -131,6 +131,7 @@
     </a>
   </template>
 </section>
-<script type="application/json" id="footer-reviews-fallback">{{ site.Data.footer_reviews_preview | jsonify | safeJS }}</script>
+{{ $fallback := resources.Get "footer_reviews_fallback.json" | transform.Unmarshal }}
+<script type="application/json" id="footer-reviews-fallback">{{ $fallback | jsonify | safeJS }}</script>
 {{ $reviews := resources.Get "js/footer-reviews.js" | minify | fingerprint }}
 <script src="{{ $reviews.RelPermalink }}" integrity="{{ $reviews.Data.Integrity }}" defer></script>
