@@ -1,0 +1,136 @@
+<style>
+  .reviews-preview {
+    margin: 32px clamp(8px, 2.5vw, 32px);
+    padding: clamp(12px, 2.5vw, 28px);
+    border: 1px solid #ebded2;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #fff8f1, #f8efe6);
+    color: #352623;
+  }
+  .reviews-preview-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px 24px;
+    margin-bottom: 12px;
+  }
+  .reviews-preview-header::before {
+    flex: 1;
+    height: 1px;
+    background: #e6d4c6;
+    content: "";
+  }
+  .reviews-preview-channel {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 15px;
+    border: 1px solid #ecd8cd;
+    border-radius: 999px;
+    background: #fffdfa;
+    color: #861f29;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .reviews-preview-channel:hover { background: #f9eae4; }
+  .reviews-preview-feed {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    max-height: min(72vh, 760px);
+    overflow-y: auto;
+    align-items: start;
+    scrollbar-gutter: stable;
+    scrollbar-color: #cdb3a4 transparent;
+    padding-right: 4px;
+  }
+  .reviews-preview-feed[hidden] { display: none; }
+  .reviews-preview-post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid #ebded2;
+    border-radius: 14px;
+    background: #fffdfa;
+  }
+  .reviews-preview-photos {
+    display: grid;
+    gap: 4px;
+    align-content: center;
+    overflow: hidden;
+    background: #eee5db;
+  }
+  .reviews-preview-photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  .reviews-preview-photos a { display: block; }
+  .reviews-preview-photos a[hidden] { display: none; }
+  .reviews-preview-author {
+    padding: 11px 16px;
+    color: #861f29;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .reviews-preview-copy {
+    display: grid;
+    align-content: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 12px;
+    min-width: 0;
+    padding: clamp(12px, 2vw, 19px);
+    overflow-wrap: anywhere;
+  }
+  .reviews-preview-copy p { grid-column: 1 / -1; margin: 0; white-space: pre-line; line-height: 1.55; }
+  .reviews-preview-copy time { color: #746259; font-size: 12px; }
+  .reviews-preview-link {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f7ede6;
+    color: #861f29;
+  }
+  .reviews-preview-link:hover { background: #eddbd0; }
+  .reviews-preview :is(a, [tabindex]):focus-visible { outline: 2px solid #861f29; outline-offset: -2px; }
+  @media (min-width: 760px) {
+    .reviews-preview-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .reviews-preview-photos img { height: clamp(210px, 26vw, 320px); }
+  }
+</style>
+
+<section class="reviews-preview" id="footer-reviews-title" aria-label="Отзывы покупателей">
+  <div class="reviews-preview-header">
+    <a class="reviews-preview-channel" href="https://t.me/wagichreview" target="_blank" rel="noopener noreferrer">Все отзывы в Telegram ↗</a>
+  </div>
+  <div class="reviews-preview-feed" id="footer-reviews-feed" role="region"
+       aria-label="Последние отзывы из Telegram" tabindex="0"
+       data-endpoint="{{ site.Params.reviewsFeedUrl | default "https://raw.githubusercontent.com/nikarello/wagich/reviews-feed/feed.json" }}" hidden></div>
+  <template id="footer-review-post">
+    <article class="reviews-preview-post">
+      <header class="reviews-preview-author"></header>
+      <div class="reviews-preview-photos"></div>
+      <div class="reviews-preview-copy">
+        <p></p>
+        <time></time>
+        <a class="reviews-preview-link" target="_blank" rel="noopener noreferrer" aria-label="Открыть в Telegram">
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </article>
+  </template>
+  <template id="footer-review-photo">
+    <a target="_blank" rel="noopener noreferrer" aria-label="Открыть фото в Telegram">
+      <img alt="Фото из отзыва покупателя" loading="lazy" decoding="async">
+    </a>
+  </template>
+</section>
+<script type="application/json" id="footer-reviews-fallback">{{ site.Data.footer_reviews_preview | jsonify | safeJS }}</script>
+{{ $reviews := resources.Get "js/footer-reviews.js" | minify | fingerprint }}
+<script src="{{ $reviews.RelPermalink }}" integrity="{{ $reviews.Data.Integrity }}" defer></script>
