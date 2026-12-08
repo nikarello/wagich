@@ -10,6 +10,8 @@
 .ct-heading { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:32px 0 36px; }
 .ct-eyebrow { font-size:11px; font-weight:800; letter-spacing:.15em; color:var(--ct-red); margin:0 0 14px; }
 .ct-heading h1 { font-size:clamp(30px,4vw,48px); font-weight:800; letter-spacing:-.045em; line-height:1.15; margin:0; }
+.ct-heading .ct-heading-message { font-size:clamp(25px,3.2vw,40px); }
+.ct-heading-aside { margin:6px 0 0; color:var(--ct-muted); font-size:12px; line-height:1.5; }
 .ct-size-badge { flex-shrink:0; display:flex; flex-direction:column; padding:18px 22px; border:1px solid var(--ct-line); border-radius:14px; transform:rotate(3deg); }
 .ct-size-badge strong { font-size:27px; letter-spacing:-.04em; }
 .ct-size-badge span { font-size:11px; color:var(--ct-muted); margin-top:4px; }
