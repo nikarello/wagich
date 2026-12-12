@@ -1,0 +1,51 @@
+name: Refresh Telegram reviews
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/reviews-feed.yml'
+  schedule:
+    # 09:00 Moscow time
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-reviews-feed
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fetch and publish the latest six posts
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=refs/heads/reviews-feed
+          snapshot="$RUNNER_TEMP/wagich-reviews.json"
+          python3 tools/reviews-feed/index.py > "$snapshot"
+          jq -e '(.posts | length) == 6 and ([.posts[].id] | unique | length) == 6' "$snapshot" >/dev/null
+
+          remote=$(git ls-remote --heads origin "$branch")
+          parent=()
+          if [[ -n "$remote" ]]; then
+            git fetch --no-tags origin "$branch"
+            previous=$(git rev-parse FETCH_HEAD)
+            parent=(-p "$previous")
+          fi
+
+          blob=$(git hash-object -w "$snapshot")
+          tree=$(printf '100644 blob %s\tfeed.json\n' "$blob" | git mktree)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Update Telegram reviews feed')
+          git push origin "$commit:$branch"
