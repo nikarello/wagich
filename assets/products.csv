@@ -6,7 +6,7 @@ id,name,price,in_stock
 26,bebop_1,3600,0
 27,bebop_2,3600,0
 52,bebop_3,3600,0
-1,berserk_1,3600,2
+1,berserk_1,3600,0
 2,berserk_2,3600,0
 3,berserk_3,3600,0
 4,berserk_4,3600,0
@@ -39,7 +39,7 @@ id,name,price,in_stock
 33,jojo_3,3600,0
 34,jojo_4,3600,8
 51,mha_1,3600,1
-16,naruto_1,3600,5
+16,naruto_1,3600,3
 17,naruto_2,3600,3
 35,naruto_3,3600,0
 36,naruto_4,3600,0
