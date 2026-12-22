@@ -39,7 +39,7 @@ id,name,price,in_stock
 33,jojo_3,3600,0
 34,jojo_4,3600,7
 51,mha_1,3600,1
-16,naruto_1,3600,1
+16,naruto_1,3600,0
 17,naruto_2,3600,2
 35,naruto_3,3600,0
 36,naruto_4,3600,0
@@ -56,7 +56,7 @@ id,name,price,in_stock
 20,vinland_1,3600,1
 56,berserk_6,3600,0
 57,deathnote_3,3600,0
-58,jjk_8,3600,5
+58,jjk_8,3600,2
 59,naruto_8,3600,0
 60,onepiece_5,3600,0
 61,onepiece_6,3600,0
