@@ -1,7 +1,7 @@
 id,name,price,in_stock
 22,aot_1,3600,0
 23,aot_2,3600,0
-24,aot_3,3600,3
+24,aot_3,3600,1
 25,aot_4,3600,0
 26,bebop_1,3600,0
 27,bebop_2,3600,0
@@ -16,12 +16,12 @@ id,name,price,in_stock
 5,bleach_1,3600,0
 6,bleach_2,3600,0
 44,bleach_3,3600,0
-55,bluelock_1,3600,5
+55,bluelock_1,3600,4
 7,chainsaw_1,3600,0
 8,chainsaw_2,3600,0
 48,deathnote_1,3600,0
 49,deathnote_2,3600,0
-9,dragon_ball_1,3600,2
+9,dragon_ball_1,3600,1
 40,drstone_1,3600,0
 29,ds_1,3600,0
 30,ds_2,3600,0
@@ -47,7 +47,7 @@ id,name,price,in_stock
 39,naruto_6,3600,4
 54,naruto_7,3600,3
 18,onepiece_1,3600,0
-37,onepiece_2,3600,3
+37,onepiece_2,3600,2
 46,onepiece_4,3600,0
 45,opm_1,3600,2
 19,sailormoon_1,3600,0
@@ -56,7 +56,7 @@ id,name,price,in_stock
 20,vinland_1,3600,1
 56,berserk_6,3600,0
 57,deathnote_3,3600,0
-58,jjk_8,3600,2
+58,jjk_8,3600,0
 59,naruto_8,3600,0
 60,onepiece_5,3600,0
 61,onepiece_6,3600,0
