@@ -35,7 +35,7 @@ id,name,price,in_stock
 14,jjk_5,3600,0
 15,jjk_6,3600,0
 32,jjk_7,3600,0
-21,jojo_2,3600,4
+21,jojo_2,3600,3
 33,jojo_3,3600,0
 34,jojo_4,3600,7
 51,mha_1,3600,1
@@ -47,7 +47,7 @@ id,name,price,in_stock
 39,naruto_6,3600,4
 54,naruto_7,3600,3
 18,onepiece_1,3600,0
-37,onepiece_2,3600,2
+37,onepiece_2,3600,1
 46,onepiece_4,3600,0
 45,opm_1,3600,2
 19,sailormoon_1,3600,0
